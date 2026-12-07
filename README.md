@@ -47,8 +47,8 @@ streamlit run app/app.py
 ```
 
 - `data/articulos.jsonl` ya viene en el repositorio (174 artículos). Para regenerarlo desde los PDF oficiales: `python src/ingest.py` (requiere `pdftotext`, de poppler).
-- La primera ejecución descarga el modelo `intfloat/multilingual-e5-large` (~2.2 GB) desde Hugging Face. Los embeddings de los artículos ya vienen calculados en `data/embeddings/`. En Railway conviene un servicio con al menos 3 GB de RAM.
-- Respuesta redactada con IA (opcional): definir la variable de entorno `ANTHROPIC_API_KEY` en Railway. La clave nunca se guarda en el repositorio. Sin ella, la app muestra los artículos, que son la fuente verificable.
+- La primera ejecución descarga el modelo `intfloat/multilingual-e5-large` (~2.2 GB) desde Hugging Face. Los embeddings de los artículos ya vienen calculados en `data/embeddings/`. En Hugging Face Spaces la imagen Docker ya trae el modelo descargado.
+- Respuesta redactada con IA (opcional): definir la variable de entorno `ANTHROPIC_API_KEY` como secreto del Space en Hugging Face. La clave nunca se guarda en el repositorio. Sin ella, la app muestra los artículos, que son la fuente verificable.
 - Evaluación: `python src/evaluate.py` · Tests: `pip install -r requirements-dev.txt && pytest`
 
 ## Fuentes
